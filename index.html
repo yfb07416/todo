@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TodoFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo-icon">✓</span>
+        <h1 class="logo-text">TodoFlow</h1>
+      </div>
+      <div class="header-stats">
+        <span id="stats-text">0 / 0 件</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Add Form -->
+      <section class="add-section">
+        <form id="add-form" class="add-form">
+          <div class="add-row-main">
+            <input
+              type="text"
+              id="input-title"
+              class="input-title"
+              placeholder="新しいタスクを入力..."
+              autocomplete="off"
+              required
+            >
+            <button type="submit" class="btn btn-primary">追加</button>
+          </div>
+          <div class="add-row-options">
+            <select id="input-priority" class="select-input">
+              <option value="medium">優先度: 中</option>
+              <option value="high">優先度: 高</option>
+              <option value="low">優先度: 低</option>
+            </select>
+            <input
+              type="text"
+              id="input-category"
+              class="input-category"
+              placeholder="カテゴリ"
+              list="category-suggestions"
+              autocomplete="off"
+            >
+            <datalist id="category-suggestions"></datalist>
+            <input
+              type="date"
+              id="input-due-date"
+              class="input-date"
+            >
+          </div>
+        </form>
+      </section>
+
+      <!-- Controls -->
+      <section class="controls-section">
+        <div class="search-row">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="タスクを検索..."
+              autocomplete="off"
+            >
+            <button id="search-clear" class="search-clear" aria-label="検索クリア">✕</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="status-tabs">
+            <button class="tab-btn active" data-status="all">すべて</button>
+            <button class="tab-btn" data-status="active">未完了</button>
+            <button class="tab-btn" data-status="completed">完了済み</button>
+          </div>
+          <div class="filter-selects">
+            <select id="filter-priority" class="select-input select-small">
+              <option value="all">優先度: すべて</option>
+              <option value="high">優先度: 高</option>
+              <option value="medium">優先度: 中</option>
+              <option value="low">優先度: 低</option>
+            </select>
+            <select id="filter-category" class="select-input select-small">
+              <option value="all">カテゴリ: すべて</option>
+            </select>
+            <select id="sort-order" class="select-input select-small">
+              <option value="createdDesc">作成日: 新しい順</option>
+              <option value="createdAsc">作成日: 古い順</option>
+              <option value="dueAsc">期限日: 近い順</option>
+              <option value="priorityDesc">優先度: 高い順</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Todo List -->
+      <section class="list-section">
+        <ul id="todo-list" class="todo-list"></ul>
+        <div id="empty-state" class="empty-state hidden">
+          <p class="empty-icon">📋</p>
+          <p class="empty-text">タスクがありません</p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <span id="active-count" class="active-count">0 件の未完了タスク</span>
+        <button id="clear-completed" class="btn btn-danger-outline">完了済みを削除</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Edit Modal -->
+  <div id="edit-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">タスクを編集</h2>
+        <button id="modal-close" class="modal-close" aria-label="閉じる">✕</button>
+      </div>
+      <form id="edit-form" class="edit-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label for="edit-title">タイトル</label>
+          <input type="text" id="edit-title" class="input-title" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-priority">優先度</label>
+            <select id="edit-priority" class="select-input">
+              <option value="high">高</option>
+              <option value="medium">中</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-category">カテゴリ</label>
+            <input type="text" id="edit-category" class="input-category" list="category-suggestions">
+          </div>
+          <div class="form-group">
+            <label for="edit-due-date">期限日</label>
+            <input type="date" id="edit-due-date" class="input-date">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="modal-cancel" class="btn btn-secondary">キャンセル</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
